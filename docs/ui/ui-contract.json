@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "source_sha256": "d76e70b6c2854acd1523145cd7c514c0236d6a6502621d69e48e8f533b81588a",
+  "fallback": false,
+  "personas": [
+    "Customer",
+    "Business Staff"
+  ],
+  "nav": [
+    {
+      "group": null,
+      "items": [
+        {
+          "label": "Contact",
+          "screen": "contact"
+        },
+        {
+          "label": "Business inbox",
+          "screen": "business-inbox"
+        }
+      ]
+    },
+    {
+      "group": "CustomerBusiness Staff",
+      "items": [
+        {
+          "label": "Switch to dark theme",
+          "screen": "contact"
+        },
+        {
+          "label": "Switch to dark theme",
+          "screen": "business-inbox"
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "key": "contact",
+      "name": "Contact",
+      "tab": null,
+      "personas": [
+        "Customer"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Contact"
+        },
+        {
+          "level": 2,
+          "text": "Send a message"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "Email address",
+          "type": "email",
+          "required": true
+        },
+        {
+          "label": "Message",
+          "type": "textarea",
+          "required": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Send message",
+          "element": "button",
+          "classes": [
+            "btn",
+            "btn-primary",
+            "submit"
+          ]
+        }
+      ],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "dialogs": []
+    },
+    {
+      "key": "business-inbox",
+      "name": "Business inbox",
+      "tab": null,
+      "personas": [
+        "Business Staff"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Business inbox"
+        },
+        {
+          "level": 2,
+          "text": "New website inquiry"
+        }
+      ],
+      "fields": [],
+      "actions": [],
+      "tables": [],
+      "statuses": [],
+      "states": [],
+      "dialogs": []
+    }
+  ],
+  "dialogs": [],
+  "formats": {
+    "examples": [
+      {
+        "fn": "date",
+        "input": "2026-01-04",
+        "output": "Jan 4, 2026"
+      },
+      {
+        "fn": "date",
+        "input": "2027-01-04",
+        "output": "Jan 4, 2027"
+      },
+      {
+        "fn": "dateTime",
+        "input": 1799055000000,
+        "output": "Jan 4, 2027, 9:30 AM UTC"
+      },
+      {
+        "fn": "period",
+        "input": [
+          2027,
+          1
+        ],
+        "output": "Q1 2027"
+      }
+    ]
+  },
+  "fonts": {
+    "body": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "h1": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "btn": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+  },
+  "prototype_only": [
+    {
+      "id": "persona-switcher",
+      "description": "Switches personas for review",
+      "selector": "#persona"
+    },
+    {
+      "id": "failure-preview",
+      "description": "Arms a one-time simulated failure on the next valid submission",
+      "selector": "#failure-preview"
+    },
+    {
+      "id": "sample-notice",
+      "description": "Identifies the representative inquiry before simulated delivery",
+      "selector": "#sample-notice"
+    }
+  ]
+}

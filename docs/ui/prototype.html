@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<!-- Assumptions: The inbox address, existing privacy policy, and spam protection are unconfirmed. This preview simulates delivery and does not send or persist data. -->
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact</title>
+<style>
+:root {
+  color-scheme: light;
+  --color-bg: light-dark(#f4f6fa,#131922);
+  --color-surface: light-dark(#fff,#1b2430);
+  --color-text: light-dark(#19263b,#edf2fa);
+  --color-muted: light-dark(#4d5d73,#afbdd0);
+  --color-divider: light-dark(#d4deea,#374456);
+  --color-control: light-dark(#79899f,#8294ab);
+  --color-shadow: light-dark(#172e50,#070c13);
+  --color-on-accent: light-dark(#fff,#101c2f);
+  --color-accent-100: light-dark(#edf3ff,#1b2d47);
+  --color-accent-200: light-dark(#dbe8ff,#233a59);
+  --color-accent-300: light-dark(#bfd5f8,#304a6d);
+  --color-accent-400: light-dark(#789fdc,#638fca);
+  --color-accent-500: light-dark(#4776bd,#78a5ed);
+  --color-accent-600: light-dark(#345faa,#a3c5ff);
+  --color-accent-700: light-dark(#28549d,#b9d3ff);
+  --color-accent-800: light-dark(#203f77,#d3e3fe);
+  --color-accent-900: light-dark(#182e55,#eef4ff);
+  --color-success-100: light-dark(#eaf7f1,#142d25);
+  --color-success-200: light-dark(#d1ede0,#1c3d31);
+  --color-success-300: light-dark(#a8ddc6,#255642);
+  --color-success-400: light-dark(#73bda1,#489d7d);
+  --color-success-500: light-dark(#428d71,#63b99b);
+  --color-success-600: light-dark(#24765a,#8fd3b9);
+  --color-success-700: light-dark(#175d46,#aee5cf);
+  --color-success-800: light-dark(#124936,#c7f1df);
+  --color-success-900: light-dark(#0d3427,#eaf9f3);
+  --color-error-100: light-dark(#fff0f2,#39202a);
+  --color-error-200: light-dark(#ffdde3,#492631);
+  --color-error-300: light-dark(#f6b8c4,#633443);
+  --color-error-400: light-dark(#df8497,#a76072);
+  --color-error-500: light-dark(#bf526a,#d3899b);
+  --color-error-600: light-dark(#a13751,#efa8b8);
+  --color-error-700: light-dark(#8f2942,#ffb8c8);
+  --color-error-800: light-dark(#6a2637,#ffdae2);
+  --color-error-900: light-dark(#491c28,#fff0f3);
+  --color-warning-100: light-dark(#fff7e1,#332919);
+  --color-warning-200: light-dark(#f6eac2,#44371f);
+  --color-warning-300: light-dark(#e8d48d,#604d2a);
+  --color-warning-400: light-dark(#ccac5e,#a28446);
+  --color-warning-500: light-dark(#a48235,#c5a563);
+  --color-warning-600: light-dark(#826521,#e0c481);
+  --color-warning-700: light-dark(#694e15,#efd79a);
+  --color-warning-800: light-dark(#503b14,#f6e8bd);
+  --color-warning-900: light-dark(#3d2a0c,#fff6dc);
+  --color-info-100: light-dark(#eaf5fc,#172d3a);
+  --color-info-200: light-dark(#d7edf9,#1c3c4e);
+  --color-info-300: light-dark(#b0d8ec,#2b5368);
+  --color-info-400: light-dark(#75b5d1,#4a8ba7);
+  --color-info-500: light-dark(#4c8ba7,#6baec9);
+  --color-info-600: light-dark(#2c6e89,#94cbe1);
+  --color-info-700: light-dark(#205a72,#a9def2);
+  --color-info-800: light-dark(#1b465a,#c8edf9);
+  --color-info-900: light-dark(#143443,#e9f8ff);
+  --color-accent: var(--color-accent-700);
+  --color-success: var(--color-success-700);
+  --color-error: var(--color-error-700);
+  --color-info: var(--color-info-700);
+  --font-heading: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-code: ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-heading-weight: 600;
+  --type-page: 2.625rem; --type-section: 2rem; --type-card: 1.0625rem;
+  --type-body: .9375rem; --type-control: .875rem; --type-small: .8125rem;
+  --type-label: .75rem; --type-caption: .6875rem; --type-kicker: .625rem;
+  --space-1: 4.6px; --space-2: 9.2px; --space-3: 13.8px; --space-4: 18.4px; --space-6: 27.6px; --space-8: 36.8px;
+  --radius-sm: 2px; --radius-md: 4px; --radius-lg: 7px;
+  --shadow-sm: 0 1px 2px color-mix(in srgb,var(--color-shadow) 14%,transparent);
+  --shadow-md: 0 3px 10px color-mix(in srgb,var(--color-shadow) 16%,transparent);
+  --shadow-lg: 0 12px 32px color-mix(in srgb,var(--color-shadow) 22%,transparent);
+  --margin-small: 16px; --gutter: 24px; --margin-large: 32px; --layout-max: 1200px;
+  --touch: 44px; --icon: 18px; --brand-icon: 36px; --message-min: 120px;
+}
+*,*::before,*::after { box-sizing:border-box; }
+[hidden] { display:none!important; }
+body { margin:0; background:var(--color-bg); color:var(--color-text); font:var(--type-body)/1.55 var(--font-body); }
+h1,h2 { margin:0 0 var(--space-2); font-family:var(--font-heading); font-weight:var(--font-heading-weight); line-height:1.12; letter-spacing:-.015em; }
+h1 { font-size:var(--type-page); font-weight:500; }
+h2 { font-size:var(--type-section); }
+p { margin:0 0 var(--space-3); }
+:focus-visible { outline:2px solid var(--color-accent); outline-offset:2px; }
+.wrap { max-inline-size:var(--layout-max); padding-inline:var(--margin-small); margin-inline:auto; }
+.site-header { background:var(--color-surface); border-block-end:1px solid var(--color-divider); }
+.nav { display:flex; align-items:center; flex-wrap:wrap; gap:var(--space-2) var(--space-4); padding-block:var(--space-2); }
+.nav-brand { margin-inline-end:auto; display:flex; align-items:center; gap:var(--space-2); font-family:var(--font-heading); font-weight:var(--font-heading-weight); }
+.brand-icon { inline-size:var(--brand-icon); block-size:var(--brand-icon); display:grid; place-items:center; color:var(--color-accent); background:var(--color-accent-100); border:1px solid var(--color-accent-300); border-radius:var(--radius-md); }
+.nav-tools { display:flex; align-items:center; flex-wrap:wrap; gap:var(--space-2); }
+.nav-tools label { color:var(--color-muted); font-size:var(--type-label); }
+.nav-tools select { inline-size:auto; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:calc(var(--space-1)*1.3); cursor:pointer; text-decoration:none; font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:var(--type-control); line-height:1.2; color:var(--color-text); background:transparent; border:1px solid transparent; padding:var(--space-2) calc(var(--space-3)*1.2); border-radius:var(--radius-md); min-block-size:var(--touch); }
+.btn-primary { color:var(--color-on-accent); background:var(--color-accent); border-color:var(--color-accent); }
+.btn-primary:hover { background:var(--color-accent-800); }
+.btn-primary:active { background:var(--color-accent-900); }
+.btn-secondary { border-color:var(--color-divider); }
+.btn-ghost { color:var(--color-accent); }
+.btn-secondary:hover,.btn-ghost:hover { background:var(--color-accent-100); }
+.btn-secondary:active,.btn-ghost:active,.btn[aria-pressed='true'] { background:var(--color-accent-200); }
+.btn[aria-current='page'] { box-shadow:inset 0 -2px var(--color-accent); }
+.btn-icon { inline-size:var(--touch); padding:0; }
+.skip { position:absolute; z-index:1; inset-block-start:var(--space-2); inset-inline-start:var(--space-2); background:var(--color-surface); }
+.skip:not(:focus) { clip-path:inset(50%); }
+.icon { display:block; inline-size:var(--icon); block-size:var(--icon); flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.sprite { position:absolute; width:0; height:0; }
+main { padding-block:var(--space-8); }
+.contact-layout,.inbox-layout { display:grid; align-items:start; gap:var(--space-6); }
+.inbox-layout { max-inline-size:75ch; }
+.intro { min-inline-size:0; }
+.eyebrow { display:flex; align-items:center; gap:var(--space-2); color:var(--color-accent); font-weight:var(--font-heading-weight); font-size:var(--type-caption); text-transform:uppercase; letter-spacing:.12em; }
+.eyebrow::before { content:''; inline-size:var(--space-4); block-size:1px; background:currentColor; }
+.intro-copy { color:var(--color-muted); max-inline-size:48ch; }
+.illustration { display:none; inline-size:100%; margin-block-start:var(--space-8); border:1px solid var(--color-divider); border-radius:var(--radius-lg); background:var(--color-accent-100); }
+.art-grid { stroke:var(--color-accent-300); }
+.art-line { stroke:var(--color-accent-400); }
+.art-paper { fill:var(--color-surface); stroke:var(--color-accent-400); }
+.art-envelope { fill:var(--color-accent-200); stroke:var(--color-accent-600); }
+.art-ink { stroke:var(--color-accent-600); }
+.surface { background:var(--color-surface); border-radius:var(--radius-md); min-inline-size:0; }
+.card { display:flex; flex-direction:column; gap:var(--space-2); padding:var(--space-3); border-radius:var(--radius-md); background:transparent; border:1px solid var(--color-divider); }
+.card-head { padding:var(--space-3); border-block-end:1px solid var(--color-divider); }
+.card-title { font:var(--font-heading-weight) var(--type-card)/1.2 var(--font-heading); margin:0; }
+.card-kicker { font-size:var(--type-kicker); color:var(--color-accent); letter-spacing:.1em; text-transform:uppercase; }
+.card-body { margin:0; color:var(--color-muted); font-size:var(--type-small); }
+.contact-form { display:grid; gap:var(--space-4); padding:var(--space-3); }
+.field > label { display:block; margin-block-end:var(--space-1); font-size:var(--type-label); font-weight:var(--font-heading-weight); }
+.input { width:100%; min-block-size:var(--touch); padding:calc(var(--space-1)*1.3) var(--space-2); font:inherit; font-size:var(--type-control); color:var(--color-text); caret-color:var(--color-accent); background:transparent; border:1px solid var(--color-control); border-radius:var(--radius-md); }
+.input option { background:var(--color-surface); color:var(--color-text); }
+.input:hover,.input:focus-visible { border-color:var(--color-accent); }
+.input:focus-visible { outline-offset:0; }
+.input::placeholder { color:var(--color-muted); }
+textarea.input { display:block; min-block-size:var(--message-min); resize:vertical; }
+.input[aria-invalid='true'] { border-color:var(--color-error); }
+.field-error { margin:var(--space-1) 0 0; color:var(--color-error); font-size:var(--type-small); }
+.privacy { display:flex; gap:var(--space-2); align-items:flex-start; margin:0; font-size:var(--type-small); color:var(--color-muted); }
+.privacy .icon { color:var(--color-accent); }
+.submit { justify-self:start; }
+.feedback { display:flex; gap:var(--space-2); padding:var(--space-3); border-radius:var(--radius-md); border:1px solid; font-size:var(--type-control); }
+.feedback:empty { position:absolute; width:1px; height:1px; clip-path:inset(50%); padding:0; border:0; overflow:hidden; }
+.feedback p { margin:0; }
+.feedback strong,dt { font-weight:var(--font-heading-weight); }
+.feedback[data-state='error'] { color:var(--color-error); background:var(--color-error-100); }
+.feedback[data-state='success'] { color:var(--color-success); background:var(--color-success-100); }
+.preview { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-2); margin-block-start:var(--space-4); padding-block-start:var(--space-2); border-block-start:1px solid var(--color-divider); }
+.preview p { margin:0; color:var(--color-muted); font-size:var(--type-caption); letter-spacing:.08em; text-transform:uppercase; }
+.preview button { font-size:var(--type-small); }
+.message { display:grid; gap:var(--space-3); padding:var(--space-3); }
+.message dl { display:grid; grid-template-columns:auto minmax(0,1fr); gap:var(--space-1) var(--space-4); margin:0; font-size:var(--type-control); }
+.message dt { color:var(--color-muted); }
+.message dd { margin:0; overflow-wrap:anywhere; }
+.message-copy { margin:0; max-inline-size:65ch; padding-block-start:var(--space-4); border-block-start:1px solid var(--color-divider); white-space:pre-wrap; overflow-wrap:anywhere; }
+.tag { display:inline-flex; justify-self:start; font-size:var(--type-caption); letter-spacing:.02em; padding:calc(var(--space-1)*.65) var(--space-2); border-radius:var(--radius-sm); }
+.tag-neutral { color:var(--color-info); background:var(--color-info-100); }
+@media (min-width:640px) {
+  .wrap { padding-inline:var(--gutter); }
+  .nav { padding-block:var(--space-3); }
+  .contact-layout { grid-template-columns:repeat(8,minmax(0,1fr)); gap:var(--gutter); }
+  .intro { grid-column:span 3; }
+  .contact-work { grid-column:span 5; }
+  .illustration { display:block; }
+}
+@media (min-width:1024px) {
+  .wrap { padding-inline:var(--margin-large); }
+  main { padding-block:calc(var(--space-8)*1.75); }
+  .contact-layout { grid-template-columns:repeat(12,minmax(0,1fr)); }
+  .intro { grid-column:span 5; padding-block-start:var(--space-4); }
+  .contact-work { grid-column:7 / -1; }
+  .card-head,.contact-form,.message { padding-inline:var(--space-6); }
+  .card-head { padding-block:var(--space-4); }
+  .contact-form { padding-block:var(--space-4) var(--space-6); }
+}
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6.5 6.5 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M14.5 21a.5.5 0 0 0 .93-.02l6.54-18.34a.5.5 0 0 0-.64-.64L3 8.55a.5.5 0 0 0-.02.93l7.65 3.07a2 2 0 0 1 1.12 1.12zM22 2 11.3 12.7"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></symbol>
+</svg>
+<button type="button" class="btn btn-secondary skip" id="skip">Skip to content</button>
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main navigation">
+    <span class="nav-brand"><span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg></span>Contact desk</span>
+    <button type="button" class="btn btn-ghost" id="current-page" aria-current="page">Contact</button>
+    <div class="nav-tools">
+      <label for="persona">View as</label>
+      <select class="input" id="persona"><option>Customer</option><option>Business Staff</option></select>
+      <button type="button" class="btn btn-secondary btn-icon" id="theme" aria-label="Switch to dark theme" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#moon"/></svg></button>
+    </div>
+  </nav>
+</header>
+<main class="wrap" id="main-content" tabindex="-1">
+  <section class="contact-layout" data-screen="contact" aria-labelledby="contact-title">
+    <div class="intro">
+      <p class="eyebrow">Get in touch</p>
+      <h1 id="contact-title">Contact</h1>
+      <p class="intro-copy">Have a question for us? Send a message and we’ll use your email address to reply.</p>
+      <svg class="illustration" viewBox="0 0 448 248" aria-hidden="true" fill="none">
+        <defs><pattern id="mail-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path class="art-grid" d="M24 0H0V24" fill="none"/></pattern></defs>
+        <path fill="url(#mail-grid)" d="M0 0h448v248H0z"/>
+        <circle class="art-line" cx="224" cy="124" r="94" stroke-dasharray="3 6"/>
+        <path class="art-line" d="M38 207h22m-11-11v22M379 45h20m-10-10v20M70 71h38m-21 12h21m226 83h43m-43 12h22"/>
+        <path class="art-envelope" stroke-width="1.6" d="m145 119 71-59a12 12 0 0 1 16 0l71 59v64a7 7 0 0 1-7 7H152a7 7 0 0 1-7-7Z"/>
+        <rect class="art-paper" x="178" y="65" width="92" height="106" rx="4" stroke-width="1.5"/>
+        <path class="art-ink" d="M195 88h28m-28 15h58m-58 13h58m-58 13h39" stroke-width="1.5" stroke-linecap="round"/>
+        <path class="art-envelope" stroke-width="1.6" d="m145 119 79 45 79-45v64a7 7 0 0 1-7 7H152a7 7 0 0 1-7-7Z"/>
+        <path class="art-ink" d="m147 187 56-35m98 35-56-35" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <div class="contact-work">
+      <div class="surface">
+        <div class="card">
+          <header class="card-head"><h2>Send a message</h2><p class="card-body" id="required-note">All fields are required.</p></header>
+          <form class="contact-form" id="contact-form" aria-describedby="required-note" novalidate>
+            <div class="field"><label for="customer-name">Name</label><input class="input" id="customer-name" name="name" autocomplete="name" placeholder="Your name" aria-describedby="name-error" required><p class="field-error" id="name-error" hidden></p></div>
+            <div class="field"><label for="customer-email">Email address</label><input class="input" id="customer-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="email-error" required><p class="field-error" id="email-error" hidden></p></div>
+            <div class="field"><label for="customer-message">Message</label><textarea class="input" id="customer-message" name="message" placeholder="How can we help?" aria-describedby="message-error" required></textarea><p class="field-error" id="message-error" hidden></p></div>
+            <p class="privacy" id="privacy-note"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg><span>We use your details to respond to your inquiry. Your message and contact details are kept only in our business inbox.</span></p>
+            <button type="submit" class="btn btn-primary submit" id="send-message" aria-describedby="privacy-note">Send message <svg class="icon" aria-hidden="true"><use href="#send"/></svg></button>
+            <div class="feedback" id="send-result" role="status" aria-atomic="true"></div>
+          </form>
+        </div>
+      </div>
+      <aside class="preview" id="failure-preview" aria-label="Prototype testing"><p>Prototype testing</p><button type="button" class="btn btn-secondary" id="simulate-failure" aria-pressed="false">Simulate next send failure</button></aside>
+    </div>
+  </section>
+  <section class="inbox-layout" data-screen="business-inbox" aria-labelledby="inbox-title" hidden>
+    <header><p class="eyebrow">Business staff</p><h1 id="inbox-title">Business inbox</h1><p class="intro-copy">Review the inquiry received from the website’s Contact page.</p></header>
+    <div class="surface">
+      <article class="card" aria-labelledby="inquiry-title">
+        <header class="card-head"><p class="card-kicker">Contact form</p><h2 class="card-title" id="inquiry-title">New website inquiry</h2></header>
+        <div class="message">
+          <span class="tag tag-neutral" id="sample-notice">Sample inquiry</span>
+          <dl><dt>Name</dt><dd id="inbox-name">Jordan Lee</dd><dt>Email address</dt><dd id="inbox-email">jordan.lee@example.com</dd></dl>
+          <p class="message-copy" id="inbox-message">Hi, I’d like to ask about availability next week. Could you let me know what times you have open? Thanks, Jordan.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+<script id="buildiq-prototype-meta" type="application/json">
+{"prototype_only":[{"id":"persona-switcher","description":"Switches personas for review","selector":"#persona"},{"id":"failure-preview","description":"Arms a one-time simulated failure on the next valid submission","selector":"#failure-preview"},{"id":"sample-notice","description":"Identifies the representative inquiry before simulated delivery","selector":"#sample-notice"}]}
+</script>
+<script>
+const byId = (id) => document.getElementById(id);
+const personas = ['Customer', 'Business Staff'];
+const catalog = {
+  'Customer': { key: 'contact', name: 'Contact', tabs: [] },
+  'Business Staff': { key: 'business-inbox', name: 'Business inbox', tabs: [] }
+};
+const personaControl = byId('persona');
+const nav = byId('current-page');
+const main = byId('main-content');
+const theme = byId('theme');
+const failureToggle = byId('simulate-failure');
+const form = byId('contact-form');
+const result = byId('send-result');
+const fields = [...form.querySelectorAll('.input')];
+let activeScreen = catalog.Customer;
+let failNext = false;
+
+const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeZone: 'UTC' });
+const dateTimeFormat = new Intl.DateTimeFormat(undefined, { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+const numberFormat = new Intl.NumberFormat(undefined, { useGrouping: false });
+const formats = {
+  date: (isoDate) => dateFormat.format(new Date(`${isoDate}T00:00:00Z`)),
+  dateTime: (epochMs) => dateTimeFormat.format(new Date(epochMs)),
+  period: (year, quarter) => `Q${numberFormat.format(quarter)} ${numberFormat.format(year)}`
+};
+
+function setPersona(name) {
+  if (!personas.includes(name)) return;
+  personaControl.value = name;
+  activeScreen = catalog[name];
+  for (const section of main.querySelectorAll('[data-screen]')) section.hidden = section.dataset.screen !== activeScreen.key;
+  nav.textContent = activeScreen.name;
+  document.title = activeScreen.name;
+  window.buildiqPrototype.screens = [activeScreen];
+}
+
+function show(screenKey) {
+  const persona = personas.find((name) => catalog[name].key === screenKey);
+  if (persona) setPersona(persona);
+}
+
+window.buildiqPrototype = { personas: [...personas], setPersona, screens: [activeScreen], show, dialogs: [], openDialog() {}, formats };
+personaControl.addEventListener('change', () => setPersona(personaControl.value));
+nav.addEventListener('click', () => { show(activeScreen.key); main.focus(); });
+byId('skip').addEventListener('click', () => main.focus());
+theme.addEventListener('click', () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme === 'light';
+  root.dataset.theme = dark ? 'dark' : 'light';
+  root.style.colorScheme = root.dataset.theme;
+  theme.setAttribute('aria-pressed', String(dark));
+  theme.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  theme.querySelector('use').setAttribute('href', dark ? '#sun' : '#moon');
+});
+
+function armFailure(armed) {
+  failNext = armed;
+  failureToggle.setAttribute('aria-pressed', String(armed));
+}
+failureToggle.addEventListener('click', () => armFailure(!failNext));
+
+function validate(field) {
+  const requiredMessages = { name: 'Enter your name.', email: 'Enter your email address.', message: 'Enter a message.' };
+  let message = '';
+  if (!field.value.trim()) message = requiredMessages[field.name];
+  else if (field.validity.typeMismatch) message = 'Enter an email address like you@example.com.';
+  const error = byId(`${field.name}-error`);
+  error.textContent = message;
+  error.hidden = !message;
+  if (message) field.setAttribute('aria-invalid', 'true');
+  else field.removeAttribute('aria-invalid');
+  return !message;
+}
+
+function announce(state, title, message) {
+  const icon = state === 'success' ? 'check' : 'alert';
+  result.dataset.state = state;
+  result.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#${icon}"/></svg><p><strong></strong><br><span></span></p>`;
+  result.querySelector('strong').textContent = title;
+  result.querySelector('span').textContent = message;
+}
+
+for (const field of fields) {
+  field.addEventListener('input', () => {
+    if (field.hasAttribute('aria-invalid')) validate(field);
+    if (result.dataset.state === 'success') result.replaceChildren();
+  });
+}
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const invalid = fields.filter((field) => !validate(field));
+  if (invalid.length) {
+    announce('error', 'Check the highlighted fields.', 'Correct the errors before sending your message.');
+    invalid[0].focus();
+    return;
+  }
+  if (failNext) {
+    armFailure(false);
+    announce('error', 'Message not sent.', 'Your entries are still here. Select Send message to try again.');
+    return;
+  }
+  for (const field of fields) byId(`inbox-${field.name}`).textContent = field.value;
+  byId('sample-notice').hidden = true;
+  form.reset();
+  announce('success', 'Message sent.', 'Thanks for getting in touch. We received your inquiry.');
+});
+</script>
+</body>
+</html>
