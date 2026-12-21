@@ -1,0 +1,69 @@
+schema_version: repo-map.v1
+commit: a971c97                      # repo commit this map describes; a mismatch flags a stale map
+
+protected:                           # paths the coding agent must not edit
+  - .codex/
+  - docs/prd.md
+  - docs/ard.md
+  - docs/ui/
+
+layers:
+  backend:
+    backend/api/__init__.py: "FastAPI package marker for the backend API module."
+    backend/api/main.py: "FastAPI entry point; creates the Contact Inquiry API app, registers the contact router, and exposes GET /api/health."
+    backend/api/routes/contact.py: "Contact REST endpoint: POST /api/contact validates payload shape, required fields and email format, calls the injected mail sender, and returns accepted, invalid, invalid_request or retry responses without echoing inquiry contents."
+    backend/api/services/__init__.py: "Backend services package marker for integration adapters."
+    backend/api/services/contact_mail.py: "Email provider adapter; defines ContactInquiry, ContactMailSettings, provider request/response types, send_contact_inquiry(), and parsing/outcome helpers for authenticated HTTPS contact delivery."
+
+  frontend:
+    frontend/src/main.jsx: "React bootstrap; mounts the Contact page in StrictMode."
+    frontend/src/pages/Contact.jsx: "Contact page layout; renders the site header, contact intro, envelope illustration, and ContactForm surface."
+    frontend/src/components/contact/ContactForm.jsx: "Interactive contact form; manages draft state, client validation, field errors, pending/success/retry status, focus handling, submitContact() calls, and exports validateDraft()."
+    frontend/src/components/contact/contact-form.css: "Contact page and form styling; defines design tokens, navigation, responsive layout, fields, privacy note, buttons, illustration and feedback states."
+    frontend/src/contactEndpoint.cjs: "CommonJS contact endpoint constant; exports CONTACT_API_PATH for tests."
+    frontend/src/services/contactApi.js: "Frontend contact API client; maps server field error codes and submitContact() posts name, email and message to same-origin /api/contact."
+    frontend/src/test/setupTests.js: "Jest setup; installs @testing-library/jest-dom matchers."
+    frontend/src/test/styleMock.cjs: "Jest CSS module stub; exports an empty object for style imports."
+
+  tests:
+    backend/tests/test_contact.py: "TASK-004 async API tests for /api/contact; verifies invalid requests avoid the sender and provider outcomes map to accepted or retry responses."
+    backend/tests/test_contact_mail.py: "Provider adapter unit tests; verifies provider request body, Reply-To, fixed sender/recipient, safe outcome mapping, timeout and network-failure handling."
+    backend/tests/test_contact_route.py: "TASK-002 async route tests for /api/contact; verifies malformed, unexpected and invalid payloads plus accepted, failed and unconfirmed outcome contracts."
+    frontend/src/components/contact/ContactForm.test.jsx: "React Testing Library tests for the Contact page and form; covers required UI, local and server validation, /api/contact submission, confirmation, clearing and manual retry."
+    frontend/src/components/contact/__tests__/ContactForm.test.jsx: "Additional React form tests; covers validation, retention notice accessibility, accepted confirmation, preserved entries and manual retry."
+    frontend/src/contactEndpoint.test.cjs: "Jest test for CONTACT_API_PATH; verifies the same-origin /api/contact path."
+    e2e/features/feat-001-contact-form.feature: "Gherkin scenarios for FEAT-001 contact form; covers required form, optional policy link, validation, accepted send, retry flows and staging inbox verification."
+    e2e/fixtures/feat-001-contact-form.seed.json: "Playwright seed fixture for FEAT-001; defines synthetic submissions, expected outcomes and FAC-to-scenario mappings."
+    e2e/support/contact.ts: "Playwright support helpers; loads seed data, opens the Contact page, fills and asserts fields, stubs /api/contact outcomes, and verifies request/response calls."
+    e2e/tests/feat-001/fac-001.spec.ts: "Playwright FAC-001 tests; verifies the Contact page has one required form, use note placement, absent policy link, and expected policy-link behavior."
+    e2e/tests/feat-001/fac-002.spec.ts: "Playwright FAC-002 tests; verifies blank name, whitespace email, blank message and malformed email block sending until corrected."
+    e2e/tests/feat-001/fac-003.spec.ts: "Playwright FAC-003 test; verifies an accepted valid inquiry confirms on the same Contact page and clears all fields."
+    e2e/tests/feat-001/fac-004.spec.ts: "Playwright FAC-004 tests; verifies rejected and unconfirmed sends show retry, preserve entries, and can succeed on deliberate retry."
+
+  config:
+    .gitignore: "Repository ignore rules for dependencies, build output, Python caches, local databases, environments, coverage and harness validation artifacts."
+    backend/pytest.ini: "pytest configuration; adds the backend root to pythonpath."
+    backend/requirements.txt: "Pinned backend Python dependencies for FastAPI, httpx, pydantic-settings, pytest tooling and uvicorn."
+    buildiq.preview.json: "BuildIQ Preview Contract v1; declares the frontend React process and backend FastAPI api.main:app process with /api/health."
+    e2e/.gitignore: "Playwright ignore rules for test reports, temporary output, node_modules and local database files."
+    e2e/package.json: "Playwright package metadata; defines the e2e test script and pinned @playwright/test dependency."
+    e2e/playwright.config.ts: "Playwright configuration; sets Chromium, base URL, traces/screenshots/video and web servers for frontend and backend."
+    frontend/babel.config.cjs: "Babel config for Jest; enables current-node env transforms and automatic React runtime."
+    frontend/eslint.config.mjs: "ESLint flat config; ignores generated folders and enables modern module/JSX parsing for JS, JSX and MJS files."
+    frontend/index.html: "Vite HTML shell; provides the root mount node and loads /src/main.jsx."
+    frontend/package.json: "Frontend npm metadata; defines dev, build, lint and Jest test scripts plus React, Vite, Babel, ESLint and Testing Library dependencies."
+    frontend/vite.config.js: "Vite configuration; enables React plugin and proxies /api requests to the local FastAPI backend."
+
+  docs:
+    README.md: "Project README; names the todolist project."
+    docs/prd.md: "Product Requirements Document for the small business contact form; defines goals, requirements, personas, constraints, risks and success measures."
+    docs/ard.md: "Architecture Requirements Document; defines React/FastAPI contact form architecture, provider integration, stateless data flow, security, testing and launch constraints."
+    docs/contact-form-launch-checklist.md: "Staging launch checklist; records required automated evidence, inbox matching, timing, accessibility, security and provider-retention checks."
+    docs/ui/components.css: "Generated prototype CSS; styles navigation, contact form, inbox preview, cards, fields, feedback states and responsive layout."
+    docs/ui/digest.md: "UI prototype digest; summarizes navigation, Contact and Business inbox screens, formats and prototype-only controls."
+    docs/ui/manifest.json: "UI artifact manifest; lists prototype source hash and generated UI files with sizes."
+    docs/ui/prototype.html: "Standalone contact-form prototype; contains tokens, markup, persona switching, theme toggle, validation, simulated failure and inbox-preview behavior."
+    docs/ui/screens/business-inbox.html: "Extracted Business inbox prototype screen; shows a sample delivered website inquiry with name, email and message."
+    docs/ui/screens/contact.html: "Extracted Contact prototype screen; shows the contact intro, required form, privacy note, send button and status region."
+    docs/ui/tokens.css: "Generated UI design tokens; defines color, typography, spacing, radius, shadow and layout CSS variables."
+    docs/ui/ui-contract.json: "UI contract metadata; describes personas, navigation, screens, fields, actions, formats and prototype-only elements."

@@ -1,0 +1,276 @@
+{
+  "feature_id": "FEAT-001",
+  "task_id": "TASK-005",
+  "run_id": "1409d9ad0aa94521b5519d621d1252ba",
+  "submissions": {
+    "sub-valid-accepted": {
+      "name": "Casey Rivera",
+      "email": "casey.rivera@example.test",
+      "message": "Please send details about the starter task planning package."
+    },
+    "sub-valid-retry-rejected": {
+      "name": "Morgan Lee",
+      "email": "morgan.lee@example.test",
+      "message": "I would like to schedule a consultation about team task tracking."
+    },
+    "sub-valid-retry-unconfirmed": {
+      "name": "Jordan Patel",
+      "email": "jordan.patel@example.test",
+      "message": "Can you share availability for onboarding help next week?"
+    },
+    "sub-valid-staging-receipt": {
+      "name": "Taylor Brooks",
+      "email": "taylor.brooks@example.test",
+      "message": "Staging delivery check for the contact form inbox handoff."
+    },
+    "sub-blank-name": {
+      "name": "",
+      "email": "alex.marin@example.test",
+      "message": "I need help choosing the right task setup."
+    },
+    "sub-whitespace-email": {
+      "name": "Riley Chen",
+      "email": "   ",
+      "message": "Please contact me about migrating a small team list."
+    },
+    "sub-blank-message": {
+      "name": "Sam Nguyen",
+      "email": "sam.nguyen@example.test",
+      "message": ""
+    },
+    "sub-bad-email": {
+      "name": "Drew Kim",
+      "email": "drew.kim.example.test",
+      "message": "I have a question about recurring task reminders."
+    },
+    "sub-corrected-name": {
+      "name": "Alex Marin",
+      "email": "alex.marin@example.test",
+      "message": "I need help choosing the right task setup."
+    },
+    "sub-corrected-email": {
+      "name": "Riley Chen",
+      "email": "riley.chen@example.test",
+      "message": "Please contact me about migrating a small team list."
+    },
+    "sub-corrected-message": {
+      "name": "Sam Nguyen",
+      "email": "sam.nguyen@example.test",
+      "message": "Please tell me how to organize shared tasks for a launch."
+    },
+    "sub-corrected-bad-email": {
+      "name": "Drew Kim",
+      "email": "drew.kim@example.test",
+      "message": "I have a question about recurring task reminders."
+    }
+  },
+  "expectations": {
+    "exp-policy-absent": {
+      "type": "page_state",
+      "policy": {
+        "available": false,
+        "linkExpected": false
+      },
+      "form": {
+        "count": 1,
+        "requiredFields": [
+          "name",
+          "email",
+          "message"
+        ],
+        "useNoteBeforeSend": true
+      }
+    },
+    "exp-policy-present": {
+      "type": "page_state",
+      "policy": {
+        "available": true,
+        "linkExpected": true
+      },
+      "form": {
+        "count": 1,
+        "requiredFields": [
+          "name",
+          "email",
+          "message"
+        ],
+        "useNoteBeforeSend": true
+      }
+    },
+    "exp-blank-name-then-accepted": {
+      "type": "validation_then_acceptance",
+      "initial": {
+        "fieldErrors": {
+          "name": "required"
+        },
+        "sendAttempted": false
+      },
+      "correctionSubmissionId": "sub-corrected-name",
+      "afterCorrection": {
+        "providerOutcome": "accepted",
+        "response": {
+          "status": "accepted"
+        }
+      }
+    },
+    "exp-whitespace-email-then-accepted": {
+      "type": "validation_then_acceptance",
+      "initial": {
+        "fieldErrors": {
+          "email": "required"
+        },
+        "sendAttempted": false
+      },
+      "correctionSubmissionId": "sub-corrected-email",
+      "afterCorrection": {
+        "providerOutcome": "accepted",
+        "response": {
+          "status": "accepted"
+        }
+      }
+    },
+    "exp-blank-message-then-accepted": {
+      "type": "validation_then_acceptance",
+      "initial": {
+        "fieldErrors": {
+          "message": "required"
+        },
+        "sendAttempted": false
+      },
+      "correctionSubmissionId": "sub-corrected-message",
+      "afterCorrection": {
+        "providerOutcome": "accepted",
+        "response": {
+          "status": "accepted"
+        }
+      }
+    },
+    "exp-bad-email-then-accepted": {
+      "type": "validation_then_acceptance",
+      "initial": {
+        "fieldErrors": {
+          "email": "invalid_email"
+        },
+        "sendAttempted": false
+      },
+      "correctionSubmissionId": "sub-corrected-bad-email",
+      "afterCorrection": {
+        "providerOutcome": "accepted",
+        "response": {
+          "status": "accepted"
+        }
+      }
+    },
+    "exp-accepted": {
+      "type": "accepted",
+      "api": {
+        "method": "POST",
+        "route": "/api/contact",
+        "requestShape": [
+          "name",
+          "email",
+          "message"
+        ]
+      },
+      "providerOutcome": "accepted",
+      "samePageConfirmation": true,
+      "fieldsCleared": true
+    },
+    "exp-rejected-then-accepted": {
+      "type": "rejected_then_accepted",
+      "firstProviderOutcome": "rejected",
+      "firstResponse": {
+        "status": "retry"
+      },
+      "showsConfirmationBeforeRetry": false,
+      "retainsSubmittedValues": true,
+      "retryProviderOutcome": "accepted",
+      "retryResponse": {
+        "status": "accepted"
+      },
+      "samePageConfirmationAfterRetry": true
+    },
+    "exp-unconfirmed-then-accepted": {
+      "type": "unconfirmed_then_accepted",
+      "firstProviderOutcome": "unconfirmed",
+      "firstResponse": {
+        "status": "retry"
+      },
+      "showsConfirmationBeforeRetry": false,
+      "retainsSubmittedValues": true,
+      "retryProviderOutcome": "accepted",
+      "retryResponse": {
+        "status": "accepted"
+      },
+      "samePageConfirmationAfterRetry": true
+    },
+    "exp-staging-receipt": {
+      "type": "staging_receipt",
+      "environment": "staging",
+      "providerOutcome": "accepted",
+      "designatedInbox": "existing-business-inbox",
+      "mustMatchSubmittedNameEmailAndMessage": true,
+      "replyToSubmittedAddress": true
+    }
+  },
+  "scenarios": {
+    "FAC-001": [
+      {
+        "id": "fac-001-policy-absent",
+        "expectationId": "exp-policy-absent"
+      },
+      {
+        "id": "fac-001-policy-present",
+        "expectationId": "exp-policy-present"
+      }
+    ],
+    "FAC-002": [
+      {
+        "id": "fac-002-blank-name",
+        "submissionId": "sub-blank-name",
+        "expectationId": "exp-blank-name-then-accepted"
+      },
+      {
+        "id": "fac-002-whitespace-email",
+        "submissionId": "sub-whitespace-email",
+        "expectationId": "exp-whitespace-email-then-accepted"
+      },
+      {
+        "id": "fac-002-blank-message",
+        "submissionId": "sub-blank-message",
+        "expectationId": "exp-blank-message-then-accepted"
+      },
+      {
+        "id": "fac-002-bad-email",
+        "submissionId": "sub-bad-email",
+        "expectationId": "exp-bad-email-then-accepted"
+      }
+    ],
+    "FAC-003": [
+      {
+        "id": "fac-003-accepted",
+        "submissionId": "sub-valid-accepted",
+        "expectationId": "exp-accepted"
+      }
+    ],
+    "FAC-004": [
+      {
+        "id": "fac-004-rejected-then-accepted",
+        "submissionId": "sub-valid-retry-rejected",
+        "expectationId": "exp-rejected-then-accepted"
+      },
+      {
+        "id": "fac-004-unconfirmed-then-accepted",
+        "submissionId": "sub-valid-retry-unconfirmed",
+        "expectationId": "exp-unconfirmed-then-accepted"
+      }
+    ],
+    "FAC-005": [
+      {
+        "id": "fac-005-staging-receipt",
+        "submissionId": "sub-valid-staging-receipt",
+        "expectationId": "exp-staging-receipt"
+      }
+    ]
+  }
+}

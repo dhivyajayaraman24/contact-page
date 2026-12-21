@@ -1,0 +1,33 @@
+{
+  "source_sha256": "d76e70b6c2854acd1523145cd7c514c0236d6a6502621d69e48e8f533b81588a",
+  "files": [
+    {
+      "path": "components.css",
+      "size": 9065
+    },
+    {
+      "path": "digest.md",
+      "size": 971
+    },
+    {
+      "path": "screens/business-inbox.html",
+      "size": 921
+    },
+    {
+      "path": "screens/contact.html",
+      "size": 3254
+    },
+    {
+      "path": "screens/contact.png",
+      "size": 71005
+    },
+    {
+      "path": "tokens.css",
+      "size": 3741
+    },
+    {
+      "path": "ui-contract.json",
+      "size": 3370
+    }
+  ]
+}

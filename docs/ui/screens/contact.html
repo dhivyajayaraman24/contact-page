@@ -1,0 +1,34 @@
+<section class="contact-layout" data-screen="contact" aria-labelledby="contact-title">
+    <div class="intro">
+      <p class="eyebrow">Get in touch</p>
+      <h1 id="contact-title">Contact</h1>
+      <p class="intro-copy">Have a question for us? Send a message and we’ll use your email address to reply.</p>
+      <svg class="illustration" viewBox="0 0 448 248" aria-hidden="true" fill="none">
+        <defs><pattern id="mail-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path class="art-grid" d="M24 0H0V24" fill="none"></path></pattern></defs>
+        <path fill="url(#mail-grid)" d="M0 0h448v248H0z"></path>
+        <circle class="art-line" cx="224" cy="124" r="94" stroke-dasharray="3 6"></circle>
+        <path class="art-line" d="M38 207h22m-11-11v22M379 45h20m-10-10v20M70 71h38m-21 12h21m226 83h43m-43 12h22"></path>
+        <path class="art-envelope" stroke-width="1.6" d="m145 119 71-59a12 12 0 0 1 16 0l71 59v64a7 7 0 0 1-7 7H152a7 7 0 0 1-7-7Z"></path>
+        <rect class="art-paper" x="178" y="65" width="92" height="106" rx="4" stroke-width="1.5"></rect>
+        <path class="art-ink" d="M195 88h28m-28 15h58m-58 13h58m-58 13h39" stroke-width="1.5" stroke-linecap="round"></path>
+        <path class="art-envelope" stroke-width="1.6" d="m145 119 79 45 79-45v64a7 7 0 0 1-7 7H152a7 7 0 0 1-7-7Z"></path>
+        <path class="art-ink" d="m147 187 56-35m98 35-56-35" stroke-width="1.5"></path>
+      </svg>
+    </div>
+    <div class="contact-work">
+      <div class="surface">
+        <div class="card">
+          <header class="card-head"><h2>Send a message</h2><p class="card-body" id="required-note">All fields are required.</p></header>
+          <form class="contact-form" id="contact-form" aria-describedby="required-note" novalidate="">
+            <div class="field"><label for="customer-name">Name</label><input class="input" id="customer-name" name="name" autocomplete="name" placeholder="Your name" aria-describedby="name-error" required=""><p class="field-error" id="name-error" hidden=""></p></div>
+            <div class="field"><label for="customer-email">Email address</label><input class="input" id="customer-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="email-error" required=""><p class="field-error" id="email-error" hidden=""></p></div>
+            <div class="field"><label for="customer-message">Message</label><textarea class="input" id="customer-message" name="message" placeholder="How can we help?" aria-describedby="message-error" required=""></textarea><p class="field-error" id="message-error" hidden=""></p></div>
+            <p class="privacy" id="privacy-note"><svg class="icon" aria-hidden="true"><use href="#lock"></use></svg><span>We use your details to respond to your inquiry. Your message and contact details are kept only in our business inbox.</span></p>
+            <button type="submit" class="btn btn-primary submit" id="send-message" aria-describedby="privacy-note">Send message <svg class="icon" aria-hidden="true"><use href="#send"></use></svg></button>
+            <div class="feedback" id="send-result" role="status" aria-atomic="true"></div>
+          </form>
+        </div>
+      </div>
+      
+    </div>
+  </section>
