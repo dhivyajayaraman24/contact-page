@@ -12,8 +12,13 @@
   "jest": {
     "passWithNoTests": true,
     "testEnvironment": "node",
+    "testMatch": [
+      "**/?(*.)+(spec|test).[jt]s?(x)",
+      "**/?(*.)+(spec|test).cjs"
+    ],
     "collectCoverageFrom": [
-      "src/**/*.{js,jsx}"
+      "src/**/*.{js,jsx,cjs}",
+      "!src/**/*.test.{js,jsx,cjs}"
     ]
   }
 }

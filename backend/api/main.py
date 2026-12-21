@@ -2,7 +2,10 @@
 
 from fastapi import FastAPI
 
+from api.routes.contact import router as contact_router
+
 app = FastAPI(title="Contact Inquiry API")
+app.include_router(contact_router)
 
 
 @app.get("/api/health")
