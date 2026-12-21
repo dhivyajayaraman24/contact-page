@@ -2,6 +2,11 @@
   "version": 1,
   "processes": [
     {
+      "type": "react",
+      "workdir": "frontend",
+      "command": "npm dev"
+    },
+    {
       "type": "fastapi",
       "workdir": "backend",
       "entrypoint": "api.main:app",
